@@ -1,6 +1,6 @@
 {
 	"name": "LaTeX on DevContainer",
-	"image": "ghcr.io/hirotnk1118/docker-test:24.2.0",
+	"image": "ghcr.io/hirotnk1118/kanekolab-latex-texlive:26.0.0",
 	"customizations": {
 		"vscode": {
 			"extensions": [
