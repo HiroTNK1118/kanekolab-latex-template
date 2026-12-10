@@ -1,21 +1,53 @@
 {
     "latex-workshop.latex.tools": [
         {
-            "name": "latexmk",
+            "name": "Latexmk (LuaLaTeX)",
             "command": "latexmk",
             "args": [
-                "%DOCFILE_EXT%"
+                "-lualatex",
+                "%DOC%"
             ]
         },
-    ],
-    "latex-workshop.latex.recipes": [
         {
-            "name": "compile",
-            "tools": [
-                "latexmk",
+            "name": "Latexmk (upLaTeX)",
+            "command": "latexmk",
+            "args": [
+                "-pdfdvi",
+                "%DOC%"
+            ]
+        },
+        {
+            "name": "Latexmk (pLaTeX)",
+            "command": "latexmk",
+            "args": [
+                "-pdfdvi",
+                "-latex=platex",
+                "-latexoption=-kanji=utf8 -no-guess-input-env",
+                "%DOC%"
             ]
         }
     ],
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "LuaLaTeX",
+            "tools": [
+                "Latexmk (LuaLaTeX)"
+            ]
+        },
+        {
+            "name": "upLaTeX",
+            "tools": [
+                "Latexmk (upLaTeX)"
+            ]
+        },
+        {
+            "name": "pLaTeX",
+            "tools": [
+                "Latexmk (pLaTeX)"
+            ]
+        }
+    ],
+    "latex-workshop.latex.recipe.default": "first",
     "latex-workshop.latex.autoBuild.run": "never",
     "latex-workshop.view.pdf.viewer": "tab",
     "latex-workshop.latex.autoClean.run": "onFailed",
@@ -52,20 +84,21 @@
         //"*.log",
         //"*/*.log"
     ],
-    "latex-workshop.formatting.latex": "tex-fmt",
-    "latex-workshop.formatting.latexindent.path": "sh",
-    "latex-workshop.formatting.latexindent.args": [
-        "/workdir/bin/linter.sh",
-    ],
-    // "latex-workshop.formatting.latexindent.path": "latexindent",
+    // "latex-workshop.formatting.latex": "tex-fmt",
+    // "latex-workshop.formatting.latexindent.path": "sh",
     // "latex-workshop.formatting.latexindent.args": [
-    //     "-c=/workdir/backups",
-    //     "-l",
-    //     "-w",
-    //     "-s",
-    //     "-r",
-    //     "%DOC%"
+    //     "/workdir/bin/linter.sh",
     // ],
+    "latex-workshop.formatting.latex": "latexindent",
+    "latex-workshop.formatting.latexindent.path": "latexindent",
+    "latex-workshop.formatting.latexindent.args": [
+        "-c",
+        "%DIR%/",
+        "%TMPFILE%",
+        "-y=defaultIndent: '%INDENT%'",
+        "-l",
+        "%DIR%/.latexindent.yaml"
+    ],
     "latex-workshop.formatting.tex-fmt.path": "tex-fmt",
     "latex-workshop.formatting.tex-fmt.args": [
         // "--keep"
@@ -73,5 +106,6 @@
     ],
     "editor.wordSeparators": "./\\()\"'-:,.;<>~!@#$%^&*|+=[]{}`~?．。，、（）「」［］｛｝《》てにをはがのともへでや",
     "editor.formatOnSave": false,
+    "editor.wordBasedSuggestions": "off",
     "files.eol": "\n"
 }

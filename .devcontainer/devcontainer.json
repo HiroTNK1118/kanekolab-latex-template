@@ -1,13 +1,18 @@
 {
 	"name": "LaTeX on DevContainer",
-	"image": "ghcr.io/hirotnk1118/kanekolab-latex-texlive:26.0.0",
+	"image": "ghcr.io/hirotnk1118/kanekolab-latex-texlive:26.0.2",
 	"customizations": {
 		"vscode": {
 			"extensions": [
 				"James-Yu.latex-workshop",
 				"mhutchie.git-graph",
-				"3w36zj6.textlint"
-			]
+				"3w36zj6.textlint",
+				"DavidAnson.vscode-markdownlint"
+			],
+			"settings": {
+				"dev.containers.dockerPath": "docker"
+				// "dev.containers.dockerPath": "wslc"
+			}
 		}
 	},
 	"workspaceMount": "source=${localWorkspaceFolder},target=/workdir,type=bind",
