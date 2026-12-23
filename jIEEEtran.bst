@@ -1,8 +1,13 @@
-%% 卒論用カスタム済みjIEEEtran.bst 
-%% by 田中寛明 Jan. 2025 
-%% by 小原悠ノ介 Feb. 2023
-%% 
-%% jIEEEtran.bst
+%%
+%% jIEEEtran.bst (local modification for the kanekolab thesis)
+%% Modified 2026/12/22 by Hiroaki Tanaka
+%% Copyright (c) 2026 Hiroaki Tanaka (modifications only)
+%% - Print note last, after the URL and any trailing date or language.
+%% - Keep long numbers ungrouped, including page and patent numbers.
+%% For local changes, contact Hiroaki Tanaka via this project.
+%% Rename this local style before redistribution.
+%%
+%% Original jIEEEtran.bst
 %% BibTeX Bibliography Style file for IEEE Journals and Conferences (unsorted) for Japanese users
 %% 
 %% Version 0.19 (2023/01/26)
@@ -71,10 +76,10 @@
 %
 
 FUNCTION{bst.file.name} { "jIEEEtran.bst" }
-FUNCTION{bst.file.version} { "0.19" }
-FUNCTION{bst.file.date} { "2023/01/26" }
+FUNCTION{bst.file.version} { "0.19-local" }
+FUNCTION{bst.file.date} { "2026/12/22" }
 FUNCTION{bst.file.website} { "https://github.com/ehki/jIEEEtran/" }
-FUNCTION{bst.file.author} { "Haruki Ejiri and Yoshi Ri" }
+FUNCTION{bst.file.author} { "Haruki Ejiri and Yoshi Ri, modified by Hiroaki Tanaka" }
 
 
 %% オプション & 設定
@@ -164,7 +169,7 @@ FUNCTION {bbl.ieej.en.title.aft} { "''" }
 %          {bbl.ieej.en.author.title.sep.A} { "," }
 FUNCTION {bbl.ieej.jp.author.title.sep.F} { "：" }
 FUNCTION {bbl.ieej.en.author.title.sep.F} { ":" }
-FUNCTION {bbl.ieej.jp.author.title.sep.A} { ", " }
+FUNCTION {bbl.ieej.jp.author.title.sep.A} { "，" }
 FUNCTION {bbl.ieej.en.author.title.sep.A} { "," }
 
 
@@ -277,22 +282,21 @@ FUNCTION {format.month.ieee} { #1 }
 % 「手法Aと手法B、どちらが正しいのか?」，学会名
 % "Method A and B - Which is correct?", Journal title
 % のように"の後にカンマを打つかの設定
-% #0 : カンマを打たない
-% #1 : カンマを打つ
+% #0: カンマを打たない, #1: カンマを打つ
 % default: { #1 }
 FUNCTION { bbl.ieej.force.punct.aft.quote } { #1 }
 
 
 % languageにJapaneseやFrenchの指定がある場合に
 % (in Language)を表記するかの設定
-% #0 : 言語表記しない
-% #1 : IEEE-Reference-Guideの通りに言語表記する
-%      https://ieeeauthorcenter.ieee.org/wp-content/uploads/IEEE-Reference-Guide.pdf
-% #2 : 文献末尾に言語表記する
+% #0 言語表記しない
+% #1 IEEE-Reference-Guideの通りに言語表記する
+%    https://ieeeauthorcenter.ieee.org/wp-content/uploads/IEEE-Reference-Guide.pdf
+% #2 文献末尾に言語表記する
 % default : {bbl.format.language.ieej} { #2 }
 %           {bbl.format.language.ieee} { #1 }
-FUNCTION {bbl.format.language.ieej} { #2 }
-FUNCTION {bbl.format.language.ieee} { #1 }
+FUNCTION {bbl.format.language.ieej} { #0 }
+FUNCTION {bbl.format.language.ieee} { #0 }
 FUNCTION {bbl.format.language}
 { use.ieej.setting #1 =
     { bbl.format.language.ieej }
@@ -302,10 +306,8 @@ FUNCTION {bbl.format.language}
 
 
 % language表記の後にピリオドを打つかの設定
-% #0 : デフォルト通りで強制しない
-% #1 : ピリオドを強制的に打たせない
-% default : { #1 } % for jIEEEtran.bst
-%           { #0 } % for IEEJtran.bst
+% default : { #1 } % for jIEEEtran.bst (デフォルト通りで強制しない)
+%           { #0 } % for IEEJtran.bst (ピリオドを強制的に打たせない)
 FUNCTION {bbl.format.language.punct.ieej} { #0 }
 FUNCTION {bbl.format.language.punct.ieee} { #1 }
 FUNCTION {bbl.format.language.punct}
@@ -319,8 +321,8 @@ FUNCTION {bbl.format.language.punct}
 % select.language関数を用いてタイトルジャーナル名に
 % \BIBforeignlanguage{Japanese}
 % などのhyphenation設定の処理を行うかの設定。
-% #1 : hyphenation設定を行う(設定していないとWARNINGが出る。
-% #0 : hyphenation設定を行わない
+% { #1 } : hyphenation設定を行う(設定していないとWARNINGが出る。
+% { #0 } : hyphenation設定を行わない
 % default : { #0 }
 FUNCTION {bbl.use.select.language} { #0 }
 
@@ -333,10 +335,10 @@ FUNCTION {default.is.use.url.ieee} {#1}
 
 
 % 同一著者の文献が連続した場合に著者名を長ダッシュで代用するかの設定
-% #0 : 長ダッシュで代用はしない
-% #1 : 長ダッシュで代用する
-% default : { default.is.dash.repeated.names.ieej } { #0 } 電気学会形式
-%           { default.is.dash.repeated.names.ieee } { #1 } IEEE形式
+% 電気学会形式では長ダッシュで代用はしない
+% IEEE形式では長ダッシュで代用する
+% default : { default.is.dash.repeated.names.ieej } { #0 }
+%           { default.is.dash.repeated.names.ieee } { #1 }
 FUNCTION { default.is.dash.repeated.names.ieej } { #0 }
 FUNCTION { default.is.dash.repeated.names.ieee } { #0 }
 
@@ -485,7 +487,7 @@ FUNCTION {banner.message}
      { "-- " bst.file.name * " " * bst.file.version *
        " (" * bst.file.date * ") " * "by " * bst.file.author * "." *
        top$
-       "-- " bst.file.website *
+       "-- Upstream: " bst.file.website *
        top$
        "-- See the " quote$ * "IEEEtran_bst_HOWTO.pdf" * quote$ *
        " manual for usage information for IEEEtran.bst." *
@@ -538,8 +540,8 @@ FUNCTION {bbl.series}{ "ser." }
 FUNCTION {bbl.standard}{ "Std." }
 FUNCTION {bbl.techrep}{ "Tech. Rep." }
 FUNCTION {bbl.the}{ "The" }
-FUNCTION {bbl.mthesis}{ "Master's thesis" }
-FUNCTION {bbl.phdthesis}{ "Ph.D. dissertation" }
+FUNCTION {bbl.mthesis}{ "修士論文" }
+FUNCTION {bbl.phdthesis}{ "博士論文" }
 FUNCTION {bbl.st}{ "st" }
 FUNCTION {bbl.nd}{ "nd" }
 FUNCTION {bbl.rd}{ "rd" }
@@ -548,8 +550,7 @@ FUNCTION {bbl.th}{ "th" }
 
 % This is the LaTeX spacer that is used when a larger than normal space
 % is called for (such as just before the address:publisher).
-% FUNCTION {large.space} { "\hskip 1em plus 0.5em minus 0.4em\relax " }
-FUNCTION {large.space} { "\;\relax " }
+FUNCTION {large.space} { "\hskip 1em plus 0.5em minus 0.4em\relax " }
 
 % The LaTeX code for dashes that are used to represent repeated names.
 % Note: Some older IEEE journals used something like
@@ -1059,55 +1060,27 @@ FUNCTION {bbl.ieej.page}
 FUNCTION {output.nonnull}
 { swap$
   prev.status.quote quote.close = 
-    { 
-      use.ieej.setting #1 =
+    { use.ieej.setting #1 =
         { bbl.ieej.title.aft * }
-        { 
-          japanese.flag #1 = 
-            %{ "''" * }
-            { skip$ }
-            { skip$ } 
-          if$ 
-        }
+        { japanese.flag #1 = { "''" * } { skip$ } if$ }
       if$
     }
     { skip$ }
   if$
   prev.status.punct punct.comma =
-%    { japanese.flag #0 = { "," * } { "，" * } if$ }
-    { japanese.flag #0 = { "," * } { "," * } if$ }
+    { japanese.flag #0 = { "," * } { "，" * } if$ }
     { skip$ }
   if$
   prev.status.punct punct.period =
-    % { japanese.flag #0 = { add.period$ } { "．" * } if$ }
-    { japanese.flag #0 = { add.period$ } { "." * } if$ }
+    { japanese.flag #0 = { add.period$ } { "．" * } if$ }
     { skip$ }
   if$
-  % use.ieej.setting #0 = japanese.flag #0 = and
-  %   { 
-  %     prev.status.quote quote.close = 
-  %       { "''" * } 
-  %       { skip$ } 
-  %     if$ 
-  %   }
-  %   { skip$ }
-  % if$
-  % use.ieej.setting #0 = japanese.flag #1 = and
-  %   { 
-  %     prev.status.quote quote.close = 
-  %       { "''" * } 
-  %       { skip$ } 
-  %     if$ 
-  %   }
-  %   { skip$ }
-  % if$
-  prev.status.quote quote.close = 
-    { "''" * } 
-    { skip$ } 
+  use.ieej.setting #0 = japanese.flag #0 = and
+    { prev.status.quote quote.close = { "''" * } { skip$ } if$ }
+    { skip$ }
   if$
   prev.status.space space.normal =
-    %{ japanese.flag #0 = { " " * } { skip$ } if$ }
-    { japanese.flag #0 = { " " * } { " " * } if$ }
+    { japanese.flag #0 = { " " * } { skip$ } if$ }
     { skip$ }
   if$
   prev.status.space space.large =
@@ -1307,8 +1280,9 @@ FUNCTION {large.number.trigger}{ #5 }
 % separation on the initial trigger).
 FUNCTION {large.number.blocksize}{ #3 }
 
-% What is actually inserted between the number groups.
-FUNCTION {large.number.separator}{ "\," }
+% Leave empty to keep digits together (upstream separator: "\,").
+% FUNCTION {large.number.separator}{ "\," }
+FUNCTION {large.number.separator}{ "" }
 
 % So as to save on integer variables by reusing existing ones, numnames
 % holds the current number of consecutive digits read and nameptr holds
@@ -1504,8 +1478,8 @@ FUNCTION {month.num.to.word}
   s "3" = { pop$ "Mar." } { skip$ } if$
   s "4" = { pop$ "Apr." } { skip$ } if$
   s "5" = { pop$ "May" } { skip$ } if$
-  s "6" = { pop$ "June" } { skip$ } if$
-  s "7" = { pop$ "July" } { skip$ } if$
+  s "6" = { pop$ "Jun." } { skip$ } if$
+  s "7" = { pop$ "Jul." } { skip$ } if$
   s "8" = { pop$ "Aug." } { skip$ } if$
   s "9" = { pop$ "Sep." } { skip$ } if$
   s "10" = { pop$ "Oct." } { skip$ } if$
@@ -1604,8 +1578,7 @@ FUNCTION {format.jp.edition}
 
 FUNCTION {bbl.title.edition.sep}
 % 本のタイトルと版情報の間の区切り文字を制御。
-% { japanese.flag #1 = { "，" * } { ", " * } if$ }
-{ japanese.flag #1 = { ", " * } { ", " * } if$ }
+{ japanese.flag #1 = { "，" * } { ", " * } if$ }
 
 
 FUNCTION {format.jp.year}
@@ -1632,8 +1605,7 @@ FUNCTION {author.sep}
 % IEEEでも電気学会でも、最後の著者以外は
 % 所定文字を場合分けして挿入する
 { use.ieej.setting #0 =
-    % { japanese.flag #1 = { "，" } { ", " } if$ }
-    { japanese.flag #1 = { ", " } { ", " } if$ }
+    { japanese.flag #1 = { "，" } { ", " } if$ }
     { japanese.flag #1 = { bbl.ieej.jp.author.sep } { bbl.ieej.en.author.sep } if$ }
   if$
 }
@@ -1648,7 +1620,7 @@ FUNCTION {author.sep.last}
             { "" * bbl.and space.word } % 英語で著者が2人以下の場合、カンマなしで and を挿入
           if$
         }
-        { ", " }                      % 日本語では他と同様に全角カンマのみ
+        { "，" }                      % 日本語では他と同様に全角カンマのみ
       if$
     }
     { japanese.flag #0 =              % 電気学会形式の場合、and を使用せず、予め設定したものを返す
@@ -1845,8 +1817,7 @@ FUNCTION {format.address.org.or.pub.date}
             { skip$ }
             { use.ieej.setting #1 = 
               { japanese.flag #1 = { skip$ } { " " * } if$ }
-              % { japanese.flag #1 = { "，" * } { ", " * } if$ }
-              { japanese.flag #1 = { ", " * } { ", " * } if$ }
+              { japanese.flag #1 = { "，" * } { ", " * } if$ }
               if$
             }
           if$
@@ -2736,9 +2707,9 @@ FUNCTION {article}
   format.number.if.use.for.article output
   format.pages output
   format.date "year" output.warn
-  format.note output
   format.url output
   bbl.format.language #2 = { format.language output } 'skip$ if$
+  format.note output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -2764,10 +2735,10 @@ FUNCTION {book}
   if$
   format.volume output
   format.number output
-  format.note output
   use.ieej.setting #0 = 'skip$ { format.date output } if$
   format.url output
   bbl.format.language #2 = { format.language output } 'skip$ if$
+  format.note output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -2783,8 +2754,8 @@ FUNCTION {booklet}
   format.organization "organization" bibinfo.check output
   format.address "address" bibinfo.check output
   format.date output
-  format.note output
   format.url output
+  format.note output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -2800,8 +2771,8 @@ FUNCTION {electronic}
   format.howpublished "howpublished" bibinfo.check output
   format.organization "organization" bibinfo.check output
   format.address "address" bibinfo.check output
-  format.note output
   format.url output
+  format.note output
   fin.entry
   empty.entry.warn
   if.url.std.interword.spacing
@@ -2826,9 +2797,9 @@ FUNCTION {inbook}
   format.number output
   format.chapter output
   format.pages output
-  format.note output
   use.ieej.setting #0 = 'skip$ { format.date output } if$
   format.url output
+  format.note output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -2851,9 +2822,9 @@ FUNCTION {incollection}
   format.number output
   format.chapter output
   format.pages output
-  format.note output
   use.ieej.setting #0 = 'skip$ { format.date output } if$
   format.url output
+  format.note output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -2891,9 +2862,9 @@ FUNCTION {inproceedings}
       format.pages output
     }
   if$
-  format.note output
   use.ieej.setting #0 = 'skip$ { format.date output } if$
   format.url output
+  format.note output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -2909,8 +2880,8 @@ FUNCTION {manual}
   format.organization "organization" bibinfo.check output
   format.address "address" bibinfo.check output
   format.date output
-  format.note output
   format.url output
+  format.note output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -2926,8 +2897,8 @@ FUNCTION {mastersthesis}
   format.school "school" bibinfo.warn output
   format.address "address" bibinfo.check output
   format.date "year" output.warn
-  format.note output
   format.url output
+  format.note output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -2944,8 +2915,8 @@ FUNCTION {misc}
   format.address "address" bibinfo.check output
   format.pages output
   format.date output
-  format.note output
   format.url output
+  format.note output
   fin.entry
   empty.entry.warn
   if.url.std.interword.spacing
@@ -2960,8 +2931,8 @@ FUNCTION {patent}
   format.article.title output
   format.patent.nationality.type.number output
   format.patent.date output
-  format.note output
   format.url output
+  format.note output
   fin.entry
   empty.entry.warn
   if.url.std.interword.spacing
@@ -2979,8 +2950,8 @@ FUNCTION {periodical}
   format.number output
   format.organization "organization" bibinfo.check output
   format.date "year" output.warn
-  format.note output
   format.url output
+  format.note output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -2996,8 +2967,8 @@ FUNCTION {phdthesis}
   format.school "school" bibinfo.warn output
   format.address "address" bibinfo.check output
   format.date "year" output.warn
-  format.note output
   format.url output
+  format.note output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -3018,8 +2989,8 @@ FUNCTION {proceedings}
       format.address.publisher.date output
     }
   if$
-  format.note output
   format.url output
+  format.note output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -3035,8 +3006,8 @@ FUNCTION {standard}
   format.organization.institution.standard.type.number output
   format.revision output
   format.date output
-  format.note output
   format.url output
+  format.note output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -3053,8 +3024,8 @@ FUNCTION {techreport}
   format.address "address" bibinfo.check output
   format.tech.report.number output.nonnull
   format.date "year" output.warn
-  format.note output
   format.url output
+  format.note output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -3067,8 +3038,8 @@ FUNCTION {unpublished}
   name.or.dash
   format.article.title "title" output.warn
   format.date output
-  format.note "note" output.warn
   format.url output
+  format.note "note" output.warn
   fin.entry
   if.url.std.interword.spacing
 }
