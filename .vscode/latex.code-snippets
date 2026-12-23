@@ -1,29 +1,49 @@
 {
-  "subfile template": {
-      "prefix": "subfile",
-      // "scope": "text.tex.latex",
-      "body": [
-        "%! TEX root = ../main.tex",
-        "\\documentclass[main]{subfiles}",
-        "",
-        "\\begin{document}",
-        "",
-        "\\end{document}",
-        ""
-      ],
-      "description": "subfile template"
-    },
-  "figure template": {
-      "prefix": "figure",
-      // "scope": "text.tex.latex",
-      "body": [
-        "\\begin{figure}[htbp]",
-        "    \\centering",
-        "    \\includegraphics[keepaspectratio, width=\\linewidth]{${1:figures}}",
-        "    \\caption{${2:caption}}",
-        "    \\label{fig:${3:label}}",
-        "\\end{figure}"
-      ],
-      "description": "figure template"
-    },
+	"subfile template": {
+		"prefix": "subfile",
+		// "scope": "text.tex.latex",
+		"body": [
+			"%! TEX root = ../main.tex",
+			"\\documentclass[main]{subfiles}",
+			"",
+			"\\begin{document}",
+			"",
+			"\\end{document}",
+			""
+		],
+		"description": "subfile template"
+	},
+	"figure template": {
+		"prefix": "figure",
+		// "scope": "text.tex.latex",
+		"body": [
+			"\\begin{figure}[htbp]",
+			"\t\\centering",
+			"\t\\includegraphics[keepaspectratio, width=\\linewidth]{${1:figures}}",
+			"\t\\caption{${2:caption}}",
+			"\t\\label{fig:${3:label}}",
+			"\\end{figure}"
+		],
+		"description": "figure template"
+	},
+	"table template": {
+		"prefix": "table",
+		"body": [
+			"\\begin{table}[H]",
+			"\t\\caption{${1:caption}}",
+			"\t\\label{tb_${2:label}}",
+			"\t\\centering",
+			"\\end{table}"
+		],
+		"description": "table template"
+	},
+	"minted template": {
+		"prefix": "minted",
+		"body": [
+			"\\begin{minted}{${1:language}}",
+			"${2}",
+			"\\end{minted}"
+		],
+		"description": "minted template"
+	},
 }
