@@ -22,9 +22,11 @@
 %==================================================
 
 \RequirePackage{luatexja}
+\RequirePackage{silence}
 \RequirePackage{graphicx} % 図表関連のパッケージ
 \PassOptionsToPackage{hyphens}{url}
 \RequirePackage{setspace} % 行間設定用パッケージ
+\WarningFilter{caption}{Unknown document class (or package)}
 \RequirePackage{caption} % キャプションとサブキャプションのパッケージ
 \RequirePackage{subcaption}
 \RequirePackage{here} % 好きな位置にfigなどを置くためのパッケージ
@@ -34,6 +36,7 @@
 \RequirePackage{amssymb, amsmath, amsthm} % 高度な数式記述用パッケージ
 \RequirePackage{mathtools} % 高度な数式記述用パッケージ
 \RequirePackage{tabularray} % 高度な表組み用パッケージ
+\WarningFilter{latex}{You have requested package `fancyvrb'}
 \RequirePackage{minted} % ソースコード表示の用パッケージ
 \RequirePackage{siunitx} % SI単位記法に準拠した形式で単位を書くためのパッケージ
 \RequirePackage{subfiles} % 大規模な文章を分割して記述して、統合するためのパッケージ
@@ -45,7 +48,17 @@
 \RequirePackage{tabularx} % 表の幅を指定するためのパッケージ
 %%%%% ここに自分でパッケージを追加
 \RequirePackage{tikz}
+\usetikzlibrary{
+    positioning,
+    arrows.meta
+}
 \RequirePackage{multirow}
+\RequirePackage{algorithm}
+\RequirePackage{algpseudocode}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\renewcommand{\listalgorithmname}{アルゴリズム目次}
+\RequirePackage{booktabs}
 %%%%%%
 \RequirePackage[
     unicode,
