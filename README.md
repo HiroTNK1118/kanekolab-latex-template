@@ -9,7 +9,9 @@
 - LuaLaTeXによる日本語組版
 - 卒論用・修論用のLaTeXクラス
 - 章ごとに分割された原稿と、日本語対応のjIEEEtran参考文献スタイル
-- textlint拡張機能による日本語文章のチェック
+- ~~textlint拡張機能による日本語文章のチェック~~
+  - 使用頻度が低かったため26.2.x-でtextlintは廃止
+- latexindentによるフォーマットが可能
 
 ## 必要な環境
 
@@ -22,10 +24,10 @@ Docker Desktopの利用にWSLが必要な場合は、PowerShellで`wsl --install
 
 ## セットアップ
 
-リポジトリをクローンするか、GitHubの「Code」からZIPをダウンロードして展開します。Gitを使う場合は、配置先で次を実行します。
+本リポジトリはテンプレートリポジトリのため、自分のGitHubアカウントにこのテンプレートから新規リポジトリを作成し、それをクローンして使用してください。
 
 ```bash
-git clone https://github.com/HiroTNK1118/latex-template-kanekolab.git
+git clone https://github.com/<your-github-name>/<your-repository-name>.git
 ```
 
 1. Visual Studio Codeでリポジトリのフォルダーを開きます。
@@ -108,16 +110,16 @@ DevContainer内のターミナルから実行します。
 
 ## 主なファイル
 
-| パス | 用途 |
-| --- | --- |
-| `main.tex` | 論文情報、章の読み込み、文献設定 |
-| `classes/bthesis.cls` | 卒論用クラス |
-| `classes/mthesis.cls` | 修論用クラス |
-| `sections/` | 要旨、各章、謝辞、付録 |
-| `references.bib` | 参考文献データベース |
-| `jIEEEtran.bst` | 日本語対応の参考文献スタイル |
-| `.devcontainer/devcontainer.json` | DevContainerと拡張機能の設定 |
-| `.latexmkrc` | LaTeXのビルド設定 |
+| パス                              | 用途                             |
+| --------------------------------- | -------------------------------- |
+| `main.tex`                        | 論文情報、章の読み込み、文献設定 |
+| `classes/bthesis.cls`             | 卒論用クラス                     |
+| `classes/mthesis.cls`             | 修論用クラス                     |
+| `sections/`                       | 要旨、各章、謝辞、付録           |
+| `references.bib`                  | 参考文献データベース             |
+| `jIEEEtran.bst`                   | 日本語対応の参考文献スタイル     |
+| `.devcontainer/devcontainer.json` | DevContainerと拡張機能の設定     |
+| `.latexmkrc`                      | LaTeXのビルド設定                |
 
 ## 困ったときは
 
