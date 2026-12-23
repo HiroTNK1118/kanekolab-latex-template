@@ -84,11 +84,6 @@
         //"*.log",
         //"*/*.log"
     ],
-    // "latex-workshop.formatting.latex": "tex-fmt",
-    // "latex-workshop.formatting.latexindent.path": "sh",
-    // "latex-workshop.formatting.latexindent.args": [
-    //     "/workdir/bin/linter.sh",
-    // ],
     "latex-workshop.formatting.latex": "latexindent",
     "latex-workshop.formatting.latexindent.path": "latexindent",
     "latex-workshop.formatting.latexindent.args": [
@@ -98,11 +93,6 @@
         "-y=defaultIndent: '%INDENT%'",
         "-l",
         "%DIR%/.latexindent.yaml"
-    ],
-    "latex-workshop.formatting.tex-fmt.path": "tex-fmt",
-    "latex-workshop.formatting.tex-fmt.args": [
-        // "--keep"
-        "--nowrap"
     ],
     "editor.wordSeparators": "./\\()\"'-:,.;<>~!@#$%^&*|+=[]{}`~?．。，、（）「」［］｛｝《》てにをはがのともへでや",
     "editor.formatOnSave": false,
